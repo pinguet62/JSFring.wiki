@@ -1,4 +1,12 @@
-Example of *managed bean* who uses a *lazy data model*:
+Example of *data table* who uses a *lazy data model*:
+
+```xml
+<p:dataTable value="#{managedBean.lazyDataModel}"
+             lazy="true">
+    <!-- ... -->
+</p:dataTable>
+```
+
 ```java
 import org.primefaces.model.LazyDataModel;
 
@@ -41,7 +49,9 @@ class UserLazyDataModel extends QuerydslLazyDataModel<User> {
 }
 ```
 
-Only the **service** must be set, the **target type** can be set dynamically:
+The **target type** can be determined dynamically from the type of templatised class `QuerydslLazyDataModel<T>`.
+
+Only the **service** must be set at instanciation:
 ```java
 class UsersManagedBean {
 	// attribute
