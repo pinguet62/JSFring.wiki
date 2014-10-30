@@ -10,6 +10,7 @@ Example of *data table* who uses a *lazy data model*:
 ```java
 import org.primefaces.model.LazyDataModel;
 
+@ManagedBean
 class ManagedBean {
 	LazyDataModel<User> lazyDataModel;
 	
@@ -23,6 +24,7 @@ class ManagedBean {
 
 The base implementation of `QuerydslLazyDataModel` need only the **service** and the **target type** of objects:
 ```java
+@ManagedBean
 class UsersManagedBean {
 	// attribute
 	// getter
@@ -53,6 +55,7 @@ The **target type** can be determined dynamically from the type of templatised c
 
 Only the **service** must be set at instanciation:
 ```java
+@ManagedBean
 class UsersManagedBean {
 	// attribute
 	// getter
