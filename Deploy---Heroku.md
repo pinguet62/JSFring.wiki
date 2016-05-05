@@ -1,10 +1,52 @@
 # Deploy to Heroku
 
-## Automatic deploy
+## Methods
+
+### Automatic deploy
 
 Active the *Automatic deploys* option into Heroku app.
 
-### Slug
+### Plugin
+
+```mvn
+<plugin>
+	<groupId>com.heroku.sdk</groupId>
+	<artifactId>heroku-maven-plugin</artifactId>
+	<version>1.0.0</version>
+	<configuration>
+		<appName>jsfring-${project.artifactId}</appName>
+		<processTypes>
+			<web>java $JAVA_OPTS -Dserver.port=$PORT -jar target/${project.build.finalName}.${project.packaging}</web>
+		</processTypes>
+	</configuration>
+</plugin>
+```
+
+### Travis CI
+
+https://docs.travis-ci.com/user/deployment/heroku
+
+```yml
+deploy:
+    - file_glob: true
+      file:
+          - Procfile
+          - jsfring-batch-admin/target/batch-admin-*.war
+      provider: heroku
+      api_key:
+          secure: ...
+      app: jsfring-batch-admin
+      on:
+          repo: pinguet62/JSFring
+```
+
+* `file: - Procfile`: required by Heroku
+* `file_glob`: to use `*` & `**` symbole, because of version into JAR/WAR filename
+* `api_key.secure`: see documentation to build key from *API key*
+
+## Slug
+
+### Definition
 
 It's the root application folder by Heroku.
 
@@ -58,41 +100,3 @@ To reduce the limit size: delete all unecessary files, and keep only application
 	</executions>
 </plugin>
 ```
-
-## Plugin
-
-```mvn
-<plugin>
-	<groupId>com.heroku.sdk</groupId>
-	<artifactId>heroku-maven-plugin</artifactId>
-	<version>1.0.0</version>
-	<configuration>
-		<appName>jsfring-${project.artifactId}</appName>
-		<processTypes>
-			<web>java $JAVA_OPTS -Dserver.port=$PORT -jar target/${project.build.finalName}.${project.packaging}</web>
-		</processTypes>
-	</configuration>
-</plugin>
-```
-
-## Travis CI
-
-https://docs.travis-ci.com/user/deployment/heroku
-
-```yml
-deploy:
-    - file_glob: true
-      file:
-          - Procfile
-          - jsfring-batch-admin/target/batch-admin-*.war
-      provider: heroku
-      api_key:
-          secure: ...
-      app: jsfring-batch-admin
-      on:
-          repo: pinguet62/JSFring
-```
-
-* `file: - Procfile`: required by Heroku
-* `file_glob`: to use `*` & `**` symbole, because of version into JAR/WAR filename
-* `api_key.secure`: see documentation to build key from *API key*
